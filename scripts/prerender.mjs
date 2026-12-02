@@ -3,14 +3,14 @@
 //   - the route's own <title>, meta description, canonical, Open Graph / Twitter tags
 //   - route JSON-LD (BreadcrumbList, Service / BlogPosting)
 //   - a crawlable HTML snapshot of the page inside #root (React replaces it as soon as it mounts)
-// It also writes sitemap.xml (with lastmod), 404.html and routes.json (used by the Express server).
+// It also writes sitemap.xml, 404.html and routes.json (used by the Express server).
 //
 // Live content (settings, services, FAQs) is fetched from the API at build time; if the API is
 // unreachable the script falls back to src/lib/defaultSite.js so the build never fails.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SEO_BY_PATH, INDEXABLE_PATHS, SITE_URL, FIRM, routeGraph } from "../src/lib/seoConfig.js";
+import { SEO_BY_PATH, INDEXABLE_PATHS, FIRM, routeGraph, canonicalUrl, canonicalPath } from "../src/lib/seoConfig.js";
 import { SERVICE_PAGES, RESOURCES, AREAS_SERVED, serviceBySlug, resourceBySlug, serviceForTitle } from "../src/lib/content.js";
 import { DEFAULT_SITE } from "../src/lib/defaultSite.js";
 import { withExtraFaqs } from "../src/lib/faqExtra.js";
@@ -18,7 +18,6 @@ import { withExtraFaqs } from "../src/lib/faqExtra.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const API = process.env.SITE_API || "https://api.calalitgupta.in/api/site";
-const today = new Date().toISOString().slice(0, 10);
 
 const esc = (v) =>
   String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -43,7 +42,10 @@ async function loadSite() {
 
 // ---------- snapshot builders ----------
 const li = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-const a = (href, text) => `<a href="${attr(href)}">${esc(text)}</a>`;
+const a = (href, text) => {
+  const target = String(href).startsWith("/") ? canonicalPath(href) : href;
+  return `<a href="${attr(target)}">${esc(text)}</a>`;
+};
 
 function sectionsHtml(sections = []) {
   return sections
@@ -159,18 +161,17 @@ function setTag(html, re, replacement) {
 
 function renderRoute(template, pathname, site) {
   const cfg = SEO_BY_PATH[pathname];
-  const url = SITE_URL + (pathname === "/" ? "/" : pathname);
-  const desc = cfg.description.slice(0, 160);
+  const url = canonicalUrl(pathname);
+  const desc = cfg.description;
   let html = template;
 
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(cfg.title)}</title>`);
   html = setTag(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${attr(desc)}" />`);
-  html = setTag(html, /<meta name="keywords" content="[^"]*" \/>/, `<meta name="keywords" content="${attr(cfg.keywords)}" />`);
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
-  html = setTag(html, /<link rel="alternate" hreflang="en-in" href="[^"]*" \/>/, `<link rel="alternate" hreflang="en-in" href="${url}" />`);
   html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${attr(cfg.title)}" />`);
   html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${attr(cfg.description)}" />`);
   html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
+  html = html.replaceAll("https://calalitgupta.in/og-image.png", "https://calalitgupta.in/og-image.webp");
   html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${attr(cfg.title)}" />`);
   html = setTag(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${attr(cfg.description)}" />`);
 
@@ -187,7 +188,6 @@ function render404(template) {
   html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>Page not found | LG &amp; Associates</title>");
   html = html.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
   html = html.replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "");
-  html = html.replace(/\s*<link rel="alternate" hreflang="en-in" href="[^"]*" \/>/, "");
   return html.replace(
     /<div id="root"><\/div>/,
     '<div id="root"><main><h1>Page not found</h1><p>The page you are looking for does not exist or has moved. <a href="/">Go to the LG &amp; Associates home page</a>.</p></main></div>'
@@ -196,13 +196,12 @@ function render404(template) {
 
 // ---------- sitemap ----------
 function sitemap() {
-  const priority = (p) => (p === "/" ? "1.0" : p === "/services" || p === "/contact" || p === "/about" ? "0.9" : p.startsWith("/services/") ? "0.9" : p.startsWith("/resources/") ? "0.6" : "0.7");
-  const lastmod = (p) => SEO_BY_PATH[p].dateModified || today;
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    INDEXABLE_PATHS.map(
-      (p) => `  <url><loc>${SITE_URL}${p === "/" ? "/" : p}</loc><lastmod>${lastmod(p)}</lastmod><priority>${priority(p)}</priority></url>`
-    ).join("\n") +
+    INDEXABLE_PATHS.map((p) => {
+      const lastmod = SEO_BY_PATH[p].dateModified;
+      return `  <url><loc>${canonicalUrl(p)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+    }).join("\n") +
     `\n</urlset>\n`
   );
 }

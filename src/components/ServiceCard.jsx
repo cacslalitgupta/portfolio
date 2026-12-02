@@ -6,7 +6,7 @@ import { serviceForTitle } from "../lib/content";
 export default function ServiceCard({ service }) {
   // Link to the dedicated landing page when one exists for this service, otherwise to the contact page.
   const page = serviceForTitle(service.title);
-  const to = page ? `/services/${page.slug}` : "/contact";
+  const to = page ? `/services/${page.slug}/` : "/contact/";
   return (
     <article className="card group relative flex flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-card">
       {service.featured && <span className="chip absolute right-4 top-4 bg-accent/15 text-acctext">Popular</span>}

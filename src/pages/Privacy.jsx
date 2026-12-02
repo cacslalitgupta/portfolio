@@ -194,7 +194,7 @@ export default function Privacy({ site }) {
               <div className="card bg-surface/60 p-5 text-sm leading-relaxed text-muted">
                 This policy is provided for transparency. It does not create any rights
                 beyond those available under applicable law. For questions, please{" "}
-                <Link to="/contact" className="font-semibold text-brand hover:underline">
+                <Link to="/contact/" className="font-semibold text-brand hover:underline">
                   contact the office
                 </Link>
                 .

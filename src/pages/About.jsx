@@ -81,6 +81,8 @@ export default function About({ site }) {
             <div className="relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl bg-primary p-7 text-onprimary sm:min-h-[460px] sm:p-9">
               <img
                 src="/images/photo_lalitgupta.avif"
+                width={2809}
+                height={3001}
                 alt="CA Lalit Gupta, Chartered Accountant and founder of LG & Associates, Siliguri"
                 className="absolute inset-0 h-full w-full object-cover"
               />
@@ -283,7 +285,7 @@ export default function About({ site }) {
               Contact the office to discuss your accounting, taxation or compliance requirements —
               no obligation, no sales pitch.
             </p>
-            <Link to="/contact" className="btn btn-primary mt-6 px-6 py-3.5">
+            <Link to="/contact/" className="btn btn-primary mt-6 px-6 py-3.5">
               Contact the office <ArrowRight size={17} />
             </Link>
           </div>

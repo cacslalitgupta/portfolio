@@ -28,7 +28,7 @@ export default function ResourceArticle({ site }) {
           eyebrow={`${a.readMinutes} min read`}
           title={a.title}
           description={a.lead}
-          breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: a.title }]}
+          breadcrumbs={[{ label: "Resources", href: "/resources/" }, { label: a.title }]}
         />
         <article className="section">
           <div className="container-x max-w-3xl">
@@ -68,7 +68,7 @@ export default function ResourceArticle({ site }) {
                     {a.cta.label} <ArrowRight size={16} />
                   </Link>
                 )}
-                <Link to="/contact" className="btn btn-ghost">Contact the office</Link>
+                <Link to="/contact/" className="btn btn-ghost">Contact the office</Link>
               </div>
             </div>
           </div>

@@ -173,7 +173,7 @@ export default function Terms({ site }) {
                 This page is provided for transparency and general information. It does
                 not constitute legal advice and does not replace a formal engagement
                 letter. For questions, please{" "}
-                <Link to="/contact" className="font-semibold text-brand hover:underline">
+                <Link to="/contact/" className="font-semibold text-brand hover:underline">
                   contact the office
                 </Link>
                 .

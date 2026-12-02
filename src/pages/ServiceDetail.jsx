@@ -32,7 +32,7 @@ export default function ServiceDetail({ site }) {
           eyebrow="CA Services in Siliguri"
           title={page.h1}
           description={page.lead}
-          breadcrumbs={[{ label: "Services", href: "/services" }, { label: page.navTitle }]}
+          breadcrumbs={[{ label: "Services", href: "/services/" }, { label: page.navTitle }]}
         />
 
         <section className="section">
@@ -103,7 +103,7 @@ export default function ServiceDetail({ site }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted">
                   Tell us what you need and the office will review your enquiry and get in touch.
                 </p>
-                <Link to="/contact" className="btn btn-primary mt-5 w-full justify-center">
+                <Link to="/contact/" className="btn btn-primary mt-5 w-full justify-center">
                   Contact the office <ArrowRight size={16} />
                 </Link>
                 <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="mt-3 flex items-center gap-2 text-sm font-semibold hover:text-brand">
@@ -130,7 +130,7 @@ export default function ServiceDetail({ site }) {
             <h2 className="mb-8 mt-2 text-2xl font-bold sm:text-3xl">Other CA services in Siliguri</h2>
             <div className="grid gap-4 sm:grid-cols-3">
               {(related.length ? related : SERVICE_PAGES.filter((x) => x.slug !== page.slug).slice(0, 3)).map((r) => (
-                <Link key={r.slug} to={`/services/${r.slug}`} className="card group p-5 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-card">
+                <Link key={r.slug} to={`/services/${r.slug}/`} className="card group p-5 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-card">
                   <h3 className="font-display text-lg font-bold">{r.navTitle}</h3>
                   <p className="mt-2 text-sm text-muted">{r.metaDescription.slice(0, 110).replace(/\s+\S*$/, "")}…</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand">

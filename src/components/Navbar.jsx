@@ -5,14 +5,14 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  ["Services", "/services"],
-  ["About", "/about"],
-  ["Process", "/process"],
-  ["Resources", "/resources"],
-  ["Calculators", "/tools"],
-  ["Reviews", "/reviews"],
-  ["FAQ", "/faq"],
-  ["Contact", "/contact"],
+  ["Services", "/services/"],
+  ["About", "/about/"],
+  ["Process", "/process/"],
+  ["Resources", "/resources/"],
+  ["Calculators", "/tools/"],
+  ["Reviews", "/reviews/"],
+  ["FAQ", "/faq/"],
+  ["Contact", "/contact/"],
 ];
 
 export default function Navbar({ name }) {
@@ -33,15 +33,32 @@ export default function Navbar({ name }) {
   return (
     <header className={`fixed inset-x-0 top-0 z-30 border-b transition ${scrolled || open ? "border-line bg-canvas/85 backdrop-blur-xl" : "border-transparent"}`}>
       <div className="container-x flex h-16 items-center justify-between gap-3 sm:h-[72px]">
-        <Link to="/" className="flex min-w-0 items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary font-display text-lg font-bold text-onprimary overflow-hidden">
-            LG
-          </span>
-          <span className="min-w-0 leading-tight">
-            <b className="block truncate font-display text-base text-ink">{name}</b>
-            <span className="hidden text-xs text-muted sm:block">Chartered Accountant</span>
-          </span>
-        </Link>
+        
+<Link to="/" className="flex min-w-0 items-center gap-3">
+  {/* Light mode logo */}
+  <img
+    src="/lg-logo-light.png"
+    alt="Lalit Gupta Logo"
+    className="h-14 w-auto shrink-0 object-contain sm:h-12 dark:hidden"
+  />
+
+  {/* Dark mode logo */}
+  <img
+    src="/lg-logo-dark.png"
+    alt="Lalit Gupta Logo"
+    className="hidden h-14 w-auto shrink-0 object-contain sm:h-12 dark:block"
+  />
+
+  <span className="min-w-0 leading-tight">
+    <b className="block truncate font-display text-base text-ink">
+      {name}
+    </b>
+    <span className="hidden text-xs text-muted sm:block">
+      Chartered Accountant
+    </span>
+  </span>
+</Link>
+
 
         <nav className="hidden items-center gap-6 lg:flex">
           {links.map(([t, h]) => (
@@ -59,7 +76,7 @@ export default function Navbar({ name }) {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link to="/contact" className="btn btn-primary hidden sm:inline-flex">
+          <Link to="/contact/" className="btn btn-primary hidden sm:inline-flex">
             Talk to me <ArrowRight size={16} />
           </Link>
           <button
@@ -89,7 +106,7 @@ export default function Navbar({ name }) {
               </Link>
             ))}
             <Link
-              to="/contact"
+              to="/contact/"
               onClick={() => setOpen(false)}
               className="btn btn-primary mt-1"
             >

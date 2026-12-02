@@ -1,5 +1,5 @@
 // src/lib/seo.js
-import { FIRM, SEO_BY_PATH, FALLBACK_SEO, SITE_URL, OG_IMAGE, LOGO_URL } from "./seoConfig";
+import { FIRM, SEO_BY_PATH, FALLBACK_SEO, SITE_URL, OG_IMAGE, LOGO_URL, canonicalUrl } from "./seoConfig";
 
 export function upsertMeta(selector, attrs, content) {
   let el = document.head.querySelector(selector);
@@ -45,7 +45,6 @@ const clean = (v) => String(v || "").replace(/\s+/g, " ").trim();
 export function updateSeo(site, pathname = window.location.pathname) {
   const s = site?.settings || {};
   const services = Array.isArray(site?.services) ? site.services : [];
-  const faqs = Array.isArray(site?.faqs) ? site.faqs : [];
   const firm = clean(s.firm_name) || FIRM.name;
   const tagline = clean(s.tagline) || "Chartered Accountants in Siliguri";
 
@@ -66,17 +65,15 @@ export function updateSeo(site, pathname = window.location.pathname) {
     : normalizedPath === "/" && clean(s.meta_description)
       ? clean(s.meta_description)
       : routeCfg.description;
-  const keywords = routeCfg.keywords || FALLBACK_SEO.keywords;
-  const canonical = SITE_URL + (isAdmin ? "/admin" : normalizedPath);
+  const canonical = isAdmin ? "" : canonicalUrl(normalizedPath);
   const image = OG_IMAGE;
 
   document.documentElement.lang = "en-IN";
   document.title = title;
-  if (isNotFound) removeLink("canonical");
+  if (isNotFound || isAdmin) removeLink("canonical");
   else upsertLink("canonical", canonical);
 
-  upsertMeta('meta[name="description"]', { name: "description" }, description.slice(0, 160));
-  upsertMeta('meta[name="keywords"]', { name: "keywords" }, keywords);
+  upsertMeta('meta[name="description"]', { name: "description" }, description);
   upsertMeta(
     'meta[name="robots"]',
     { name: "robots" },
@@ -88,18 +85,15 @@ export function updateSeo(site, pathname = window.location.pathname) {
   );
   upsertMeta('meta[name="author"]', { name: "author" }, "CA Lalit Gupta");
   upsertMeta('meta[name="theme-color"]', { name: "theme-color" }, s.theme_primary || "#0b3558");
-  upsertMeta('meta[name="geo.region"]', { name: "geo.region" }, "IN-WB");
-  upsertMeta('meta[name="geo.placename"]', { name: "geo.placename" }, "Siliguri");
-  upsertMeta('meta[name="geo.position"]', { name: "geo.position" }, `${FIRM.latitude};${FIRM.longitude}`);
-  upsertMeta('meta[name="ICBM"]', { name: "ICBM" }, `${FIRM.latitude}, ${FIRM.longitude}`);
 
-  upsertMeta('meta[property="og:type"]', { property: "og:type" }, "website");
+  upsertMeta('meta[property="og:type"]', { property: "og:type" }, routeCfg.type === "article" ? "article" : "website");
   upsertMeta('meta[property="og:title"]', { property: "og:title" }, title);
   upsertMeta('meta[property="og:description"]', { property: "og:description" }, description);
   upsertMeta('meta[property="og:url"]', { property: "og:url" }, canonical);
   upsertMeta('meta[property="og:image"]', { property: "og:image" }, image);
   upsertMeta('meta[property="og:image:width"]', { property: "og:image:width" }, "1200");
-  upsertMeta('meta[property="og:image:height"]', { property: "og:image:height" }, "630");
+  upsertMeta('meta[property="og:image:height"]', { property: "og:image:height" }, "628");
+  upsertMeta('meta[property="og:image:type"]', { property: "og:image:type" }, "image/webp");
   upsertMeta(
     'meta[property="og:image:alt"]',
     { property: "og:image:alt" },
@@ -112,6 +106,7 @@ export function updateSeo(site, pathname = window.location.pathname) {
   upsertMeta('meta[name="twitter:title"]', { name: "twitter:title" }, title);
   upsertMeta('meta[name="twitter:description"]', { name: "twitter:description" }, description);
   upsertMeta('meta[name="twitter:image"]', { name: "twitter:image" }, image);
+  upsertMeta('meta[name="twitter:image:alt"]', { name: "twitter:image:alt" }, `${firm} — Chartered Accountants in Siliguri`);
 
   if (isAdmin || isNotFound) {
     upsertJsonLd("website-graph", null);
@@ -130,14 +125,6 @@ export function updateSeo(site, pathname = window.location.pathname) {
         { "@type": "City", name: "Siliguri" },
         { "@type": "State", name: "West Bengal" },
       ],
-    }));
-
-  const faqItems = faqs
-    .filter((x) => x?.published !== false && x?.question && x?.answer)
-    .map((x) => ({
-      "@type": "Question",
-      name: clean(x.question),
-      acceptedAnswer: { "@type": "Answer", text: clean(x.answer) },
     }));
 
   const firmSchema = {
@@ -259,14 +246,6 @@ export function updateSeo(site, pathname = window.location.pathname) {
 
   // BreadcrumbList / Service / BlogPosting are injected per route by <SEO /> (route-graph).
   // Keeping them out of this graph avoids duplicate BreadcrumbList markup.
-
-  // Only attach FAQPage schema on routes where FAQs are visibly rendered on the page
-  if ((normalizedPath === "/" || normalizedPath === "/faq") && faqItems.length) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: normalizedPath === "/" ? faqItems.slice(0, 4) : faqItems,
-    });
-  }
 
   upsertJsonLd("website-graph", { "@context": "https://schema.org", "@graph": graph });
 }

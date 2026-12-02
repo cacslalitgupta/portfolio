@@ -32,8 +32,8 @@ function Item({ to, children }) {
 
 // Legal pages (not in NAV_LINKS — they live in the footer bottom bar)
 const LEGAL_LINKS = [
-    ["Terms & Conditions", "/terms"],
-    ["Privacy Policy", "/privacy"],
+    ["Terms & Conditions", "/terms/"],
+    ["Privacy Policy", "/privacy/"],
 ];
 
 export default function Sitemap({ site }) {
@@ -64,14 +64,14 @@ export default function Sitemap({ site }) {
                         {groups.map((g) => (
                             <Block key={g.title} title={g.title}>
                                 {g.items.map((p) => (
-                                    <Item key={p.slug} to={`/services/${p.slug}`}>{p.navTitle}</Item>
+                                    <Item key={p.slug} to={`/services/${p.slug}/`}>{p.navTitle}</Item>
                                 ))}
                             </Block>
                         ))}
 
                         <Block title="Guides & resources">
                             {RESOURCES.map((r) => (
-                                <Item key={r.slug} to={`/resources/${r.slug}`}>{r.title}</Item>
+                                <Item key={r.slug} to={`/resources/${r.slug}/`}>{r.title}</Item>
                             ))}
                         </Block>
 
@@ -79,7 +79,7 @@ export default function Sitemap({ site }) {
                             {LEGAL_LINKS.map(([label, href]) => (
                                 <Item key={href} to={href}>{label}</Item>
                             ))}
-                            <Item to="/sitemap">Sitemap</Item>
+                            <Item to="/sitemap/">Sitemap</Item>
                         </Block>
                     </div>
                 </section>

@@ -46,7 +46,7 @@ export default function Faq({ site }) {
               <p className="text-muted">
                 Can’t find what you’re looking for? Send us a message and we’ll help.
               </p>
-              <Link to="/contact" className="btn btn-primary mt-6">
+              <Link to="/contact/" className="btn btn-primary mt-6">
                 Ask a question <ArrowRight size={16} />
               </Link>
             </div>

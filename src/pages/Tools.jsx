@@ -34,7 +34,7 @@ export default function Tools({ site }) {
               Calculators are for illustration only. For financial decisions specific to your
               situation, speak to our office.
             </p>
-            <Link to="/contact" className="btn btn-primary mt-6 px-6 py-3.5">
+            <Link to="/contact/" className="btn btn-primary mt-6 px-6 py-3.5">
               Talk to us <ArrowRight size={17} />
             </Link>
           </div>

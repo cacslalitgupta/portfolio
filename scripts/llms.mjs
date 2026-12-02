@@ -3,10 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SERVICE_PAGES, RESOURCES } from "../src/lib/content.js";
-import { FIRM, SITE_URL } from "../src/lib/seoConfig.js";
+import { FIRM, SITE_URL, canonicalPath } from "../src/lib/seoConfig.js";
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
-const line = (title, url, desc) => `- [${title}](${SITE_URL}${url}): ${desc}`;
+const line = (title, url, desc) => `- [${title}](${SITE_URL}${canonicalPath(url)}): ${desc}`;
 const txt = `# LG & Associates (CA Lalit Gupta)
 
 > Chartered accountancy firm in Khalpara, Siliguri, West Bengal, India. Income tax, GST, TDS, audit, accounting, company and LLP registration, ROC compliance and business advisory for individuals, professionals and businesses in Siliguri, North Bengal and across India (online).

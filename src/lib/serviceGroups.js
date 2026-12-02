@@ -43,14 +43,14 @@ export const SERVICE_GROUPS = [
 
 export const NAV_LINKS = [
   ["Home", "/"],
-  ["Services", "/services"],
-  ["About", "/about"],
-  ["Process", "/process"],
-  ["Resources", "/resources"],
-  ["Calculators", "/tools"],
-  ["Reviews", "/reviews"],
-  ["FAQ", "/faq"],
-  ["Contact", "/contact"],
+  ["Services", "/services/"],
+  ["About", "/about/"],
+  ["Process", "/process/"],
+  ["Resources", "/resources/"],
+  ["Calculators", "/tools/"],
+  ["Reviews", "/reviews/"],
+  ["FAQ", "/faq/"],
+  ["Contact", "/contact/"],
 ];
 
 /** Returns [{ title, items: [servicePage...] }] for the given SERVICE_PAGES list. */

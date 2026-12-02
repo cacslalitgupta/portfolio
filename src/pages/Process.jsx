@@ -244,7 +244,7 @@ export default function Process({ site }) {
             <p className="mx-auto mt-3 max-w-xl text-muted">
               Contact the office to discuss your requirements — no obligation, no sales pitch.
             </p>
-            <Link to="/contact" className="btn btn-primary mt-6 px-6 py-3.5">
+            <Link to="/contact/" className="btn btn-primary mt-6 px-6 py-3.5">
               Contact us <ArrowRight size={17} />
             </Link>
           </div>

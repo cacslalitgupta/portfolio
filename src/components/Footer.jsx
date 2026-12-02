@@ -161,7 +161,7 @@ export default function Footer({ settings = {} }) {
               onToggle={() => toggle(g.title)}
             >
               {g.items.map((p) => (
-                <FooterLink key={p.slug} to={`/services/${p.slug}`}>
+                <FooterLink key={p.slug} to={`/services/${p.slug}/`}>
                   {p.navTitle}
                 </FooterLink>
               ))}
@@ -182,19 +182,19 @@ export default function Footer({ settings = {} }) {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px]">
               <Link
-                to="/sitemap"
+                to="/sitemap/"
                 className="text-muted transition-colors hover:text-ink"
               >
                 Sitemap
               </Link>
               <Link
-                to="/privacy"
+                to="/privacy/"
                 className="text-muted transition-colors hover:text-ink"
               >
                 Privacy
               </Link>
               <Link
-                to="/terms"
+                to="/terms/"
                 className="text-muted transition-colors hover:text-ink"
               >
                 Terms

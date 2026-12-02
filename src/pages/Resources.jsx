@@ -115,7 +115,7 @@ export default function Resources({ site }) {
                 {mostRead.map((r) => (
                   <Link
                     key={r.slug}
-                    to={`/resources/${r.slug}`}
+                    to={`/resources/${r.slug}/`}
                     className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-card sm:p-7"
                   >
                     <span className="flex items-center gap-1.5 text-xs font-bold text-muted">
@@ -156,7 +156,7 @@ export default function Resources({ site }) {
                 return (
                   <Link
                     key={r.slug}
-                    to={`/resources/${r.slug}`}
+                    to={`/resources/${r.slug}/`}
                     className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-card"
                   >
                     <span className="flex items-center justify-between gap-3 text-xs font-bold text-muted">
@@ -217,7 +217,7 @@ export default function Resources({ site }) {
                 </div>
               </div>
               <Link
-                to="/contact"
+                to="/contact/"
                 className="btn btn-primary w-full justify-center sm:w-auto"
               >
                 Suggest a topic <ArrowRight size={16} />

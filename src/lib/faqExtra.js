@@ -1,5 +1,5 @@
 // src/lib/faqExtra.js
-// Extra FAQs shown on /faq (and in FAQPage schema + prerender). FAQs from the admin/database stay first;
+// Extra FAQs shown on /faq and in prerendered page content. FAQs from the admin/database stay first;
 // these are appended unless the same question already exists.
 export const EXTRA_FAQS = [
   {

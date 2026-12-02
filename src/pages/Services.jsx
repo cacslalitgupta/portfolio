@@ -162,7 +162,7 @@ export default function Services({ site }) {
               </h2>
               <p className="text-muted">
                 A few common questions about our services. For more, see the{" "}
-                <Link to="/faq" className="font-semibold text-brand hover:underline">
+                <Link to="/faq/" className="font-semibold text-brand hover:underline">
                   full FAQ page
                 </Link>.
               </p>
@@ -210,7 +210,7 @@ export default function Services({ site }) {
             <p className="mx-auto mt-3 max-w-xl text-muted">
               Tell us what you’re dealing with and we’ll suggest the right engagement.
             </p>
-            <Link to="/contact" className="btn btn-primary mt-6 px-6 py-3.5">
+            <Link to="/contact/" className="btn btn-primary mt-6 px-6 py-3.5">
               Talk to us <ArrowRight size={17} />
             </Link>
           </div>

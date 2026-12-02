@@ -8,6 +8,7 @@ import {
 import { api, clearToken, getToken, setToken } from "../lib/api";
 import { useSite } from "../lib/site";
 import ThemeToggle from "../components/ThemeToggle";
+import SEO from "../components/SEO";
 import { ToastProvider, useToast } from "../admin/ui";
 import Dashboard from "../admin/Dashboard";
 import ContentEditor from "../admin/ContentEditor";
@@ -24,13 +25,16 @@ export default function Admin() {
     return () => window.removeEventListener("ca:logout", out);
   }, []);
   return (
-    <ToastProvider>
-      {authed ? (
-        <Shell onLogout={() => { clearToken(); setAuthed(false); }} />
-      ) : (
-        <Login onDone={() => setAuthed(true)} />
-      )}
-    </ToastProvider>
+    <>
+      <SEO title="Admin Dashboard | CA Lalit Gupta" description="Private website administration area." noindex />
+      <ToastProvider>
+        {authed ? (
+          <Shell onLogout={() => { clearToken(); setAuthed(false); }} />
+        ) : (
+          <Login onDone={() => setAuthed(true)} />
+        )}
+      </ToastProvider>
+    </>
   );
 }
 

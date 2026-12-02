@@ -23,21 +23,20 @@ export default function ServicePage() {
     setMeta("description", s.meta);
     setMeta("og:title", s.title, "property");
     setMeta("og:description", s.meta, "property");
-    setMeta("og:url", `${BASE}${s.url}`, "property");
+    setMeta("og:url", `${BASE}${s.url.endsWith("/") ? s.url : `${s.url}/`}`, "property");
     let link = document.head.querySelector('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
-    link.href = `${BASE}${s.url}`;
+    link.href = `${BASE}${s.url.endsWith("/") ? s.url : `${s.url}/`}`;
 
     const graph = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "Service", name: `${s.name} in Siliguri`, serviceType: s.name, description: s.meta, url: `${BASE}${s.url}`,
-          provider: { "@id": `${BASE}/#organization` }, areaServed: { "@type": "City", name: "Siliguri" } },
+        { "@type": "Service", name: `${s.name} in Siliguri`, serviceType: s.name, description: s.meta, url: `${BASE}${s.url.endsWith("/") ? s.url : `${s.url}/`}`,
+          provider: { "@id": `${BASE}/#firm` }, areaServed: { "@type": "City", name: "Siliguri" } },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${BASE}/services` },
-          { "@type": "ListItem", position: 3, name: s.name, item: `${BASE}${s.url}` } ] },
-        { "@type": "FAQPage", mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${BASE}/services/` },
+          { "@type": "ListItem", position: 3, name: s.name, item: `${BASE}${s.url.endsWith("/") ? s.url : `${s.url}/`}` } ] },
       ],
     };
     const tag = document.createElement("script");
@@ -52,7 +51,7 @@ export default function ServicePage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-12">
       <nav aria-label="Breadcrumb" className="text-sm mb-4">
-        <Link to="/">Home</Link> / <Link to="/services">Services</Link> / {s.name}
+        <Link to="/">Home</Link> / <Link to="/services/">Services</Link> / {s.name}
       </nav>
       <h1 className="text-3xl font-bold">{s.h1}</h1>
       <p className="mt-4">{s.intro}</p>
@@ -80,7 +79,7 @@ export default function ServicePage() {
       </ul>
 
       <p className="mt-8">Serving Khalpara, Sevoke Road, Hill Cart Road, Pradhan Nagar, Matigara and the wider Siliguri and North Bengal region.</p>
-      <Link to="/contact" className="inline-block mt-4 underline">Book a consultation</Link>
+      <Link to="/contact/" className="inline-block mt-4 underline">Book a consultation</Link>
     </main>
   );
 }

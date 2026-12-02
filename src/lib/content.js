@@ -18,7 +18,7 @@ const BASE_SERVICE_PAGES = [
     h1: "Income Tax Return (ITR) Filing in Siliguri",
     metaTitle: "Income Tax & ITR Filing in Siliguri | LG & Associates",
     metaDescription:
-      "Income tax return filing, tax planning, notices and assessment support in Siliguri by LG & Associates (CA Lalit Gupta) for individuals, traders, professionals and firms.",
+      "ITR filing, tax planning and income tax notice assistance in Siliguri for salaried people, traders, professionals and businesses. LG & Associates.",
     keywords:
       "itr filing siliguri, income tax consultant siliguri, income tax return siliguri, ca in siliguri, tax planning siliguri",
     lead:
@@ -90,7 +90,7 @@ const BASE_SERVICE_PAGES = [
     h1: "GST Registration & Return Filing in Siliguri",
     metaTitle: "GST Registration & Returns in Siliguri | LG & Associates",
     metaDescription:
-      "GST registration, GSTR-1 and GSTR-3B filing, annual return, reconciliation and notice replies in Siliguri by LG & Associates, chartered accountants (CA Lalit Gupta).",
+      "GST registration, GSTR-1 and GSTR-3B filing, annual returns and GST notice support in Siliguri from LG & Associates.",
     keywords:
       "gst consultant siliguri, gst registration siliguri, gst return filing siliguri, gst services siliguri, ca in siliguri",
     lead:
@@ -200,7 +200,7 @@ const BASE_SERVICE_PAGES = [
     h1: "Accounting & Bookkeeping Services in Siliguri",
     metaTitle: "Accounting & Bookkeeping in Siliguri | LG & Associates",
     metaDescription:
-      "Structured bookkeeping, bank reconciliation, financial statements and MIS reports for Siliguri businesses by LG & Associates, chartered accountants (CA Lalit Gupta).",
+      "Bookkeeping, bank reconciliation, financial statements and MIS reporting for Siliguri businesses by LG & Associates.",
     keywords:
       "accounting services siliguri, bookkeeping siliguri, ca services siliguri, financial statements siliguri, accountant siliguri",
     lead:
@@ -332,7 +332,7 @@ const BASE_SERVICE_PAGES = [
     h1: "Business Advisory Services in Siliguri",
     metaTitle: "Business Advisory Services in Siliguri | LG & Associates",
     metaDescription:
-      "Financial and business advisory for Siliguri businesses — budgeting, cash-flow planning, project reports, loan documentation and management reporting by LG & Associates, chartered accountants (CA Lalit Gupta).",
+      "Business advisory in Siliguri covering cash flow, budgets, project reports, loan documentation and management reporting.",
     keywords:
       "business advisory siliguri, financial advisory siliguri, project report siliguri, cash flow planning siliguri, ca advisory siliguri",
     lead:
@@ -404,7 +404,7 @@ const BASE_SERVICE_PAGES = [
     h1: "Payroll Processing & Statutory Compliance in Siliguri",
     metaTitle: "Payroll & Statutory Compliance in Siliguri | LG & Associates",
     metaDescription:
-      "Payroll processing, salary structuring, PF, ESI, professional tax and labour-welfare compliance for Siliguri businesses by LG & Associates, chartered accountants (CA Lalit Gupta).",
+      "Payroll processing, salary structuring, PF, ESI and professional tax compliance for businesses in Siliguri.",
     keywords:
       "payroll services siliguri, pf esi compliance siliguri, salary structuring siliguri, professional tax siliguri, payroll outsourcing siliguri",
     lead:
@@ -524,12 +524,12 @@ export const RESOURCES = [
         ],
       },
     ],
-    cta: { label: "GST registration & returns", to: "/services/gst-registration-and-returns-siliguri" },
+    cta: { label: "GST registration & returns", to: "/services/gst-registration-and-returns-siliguri/" },
   },
   {
     slug: "proprietorship-vs-partnership-vs-llp-vs-company",
     title: "Proprietorship vs Partnership vs LLP vs Private Limited Company",
-    metaTitle: "Proprietorship vs Partnership vs LLP vs Company | LG & Associates",
+    metaTitle: "Proprietorship vs LLP vs Company | LG & Associates",
     metaDescription:
       "A plain-language comparison of proprietorship, partnership, LLP and private limited company in India — liability, compliance, taxation and when each fits.",
     keywords: "proprietorship vs llp, partnership vs company, business structure india, company registration siliguri",
@@ -574,7 +574,7 @@ export const RESOURCES = [
         ],
       },
     ],
-    cta: { label: "Company & LLP registration", to: "/services/company-and-llp-registration-siliguri" },
+    cta: { label: "Company & LLP registration", to: "/services/company-and-llp-registration-siliguri/" },
   },
   {
     slug: "itr-filing-document-checklist",
@@ -630,7 +630,7 @@ export const RESOURCES = [
         ],
       },
     ],
-    cta: { label: "Income tax & ITR filing", to: "/services/income-tax-return-filing-siliguri" },
+    cta: { label: "Income tax & ITR filing", to: "/services/income-tax-return-filing-siliguri/" },
   },
 ];
 
