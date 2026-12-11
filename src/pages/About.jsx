@@ -461,10 +461,10 @@ export default function About({ site }) {
               </p>
             </div>
 
-            <div className="relative grid gap-6 border-l border-line pl-6">
+            <div className="relative grid gap-6 border-l-2 border-dotted border-line pl-6">
               {milestones.map(([title, desc], i) => (
                 <div key={title} className="relative">
-                  <span className="absolute -left-[1.85rem] top-1.5 grid h-3 w-3 place-items-center rounded-full border-2 border-brand bg-background" />
+                  <span className="absolute -left-[1.94rem] top-1.5 grid h-3 w-3 place-items-center rounded-full border-2 border-brand bg-background" />
                   <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
                     Phase {String(i + 1).padStart(2, "0")}
                   </div>
