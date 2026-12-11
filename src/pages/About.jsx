@@ -1,6 +1,19 @@
 // src/pages/About.jsx
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, BookOpen, CheckCircle2, GraduationCap, MapPin, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  GraduationCap,
+  MapPin,
+  Maximize2,
+  Users,
+  X,
+} from "lucide-react";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -58,6 +71,232 @@ const milestones = [
     "LG & Associates works with traders, manufacturers, professionals, startups and established businesses across Siliguri and North Bengal, with a growing base of remote clients across India.",
   ],
 ];
+
+/* ── Gallery ─────────────────────────────────────────────────────
+   Bento layout: each item has a size that maps to fixed Tailwind
+   span classes (kept as full static strings so Tailwind's JIT
+   picks them up). `grid-flow-dense` closes any gaps.
+     hero → 2×2   tall → 1×2   wide → 2×1   base → 1×1
+   Replace src paths with your real photos in /public/images/gallery/
+──────────────────────────────────────────────────────────────── */
+const SIZE = {
+  hero: "col-span-2 row-span-2",
+  tall: "row-span-2",
+  wide: "col-span-2",
+  base: "",
+};
+
+const gallery = [
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796974989/siliguri-office-inside_w75kzy.webp",
+    title: "Our Siliguri office",
+    tag: "Office",
+    size: "hero",
+  },
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796973801/lg-associates-reception_k0b7p3.webp",
+    title: "Client reception",
+    tag: "Office",
+    size: "base",
+  },
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796973800/lg-22_xlj5sv.webp",
+    title: "CA Lalit Gupta",
+    tag: "Event",
+    size: "tall",
+  },
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796975326/lg-associates-entry-point_igrjkn.webp",
+    title: "LG & Associates Office Entrance",
+    tag: "Office",
+    size: "tall",
+  },
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796974435/lg-associates-client-consultation-room_gkvvl9.webp",
+    title: "Client Consultantion Room",
+    tag: "Office",
+    size: "base",
+  },
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796973885/ganesh-puja_y8qy1f.webp",
+    title: "Ganesh Puja at LG & Associates",
+    tag: "Events",
+    size: "base",
+  },
+  {
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796973800/lalit-gupta-at-work_feaymk.webp",
+    title: "CA Lalit Gupta at work",
+    tag: "Office",
+    size: "base",
+  },
+];
+
+
+function GallerySection() {
+  const [active, setActive] = useState(null); // index | null
+
+  const close = useCallback(() => setActive(null), []);
+  const prev = useCallback(
+    () => setActive((i) => (i === null ? i : (i - 1 + gallery.length) % gallery.length)),
+    []
+  );
+  const next = useCallback(
+    () => setActive((i) => (i === null ? i : (i + 1) % gallery.length)),
+    []
+  );
+
+  // Keyboard controls + scroll lock while lightbox is open
+  useEffect(() => {
+    if (active === null) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [active, close, prev, next]);
+
+  const current = active !== null ? gallery[active] : null;
+
+  return (
+    <section className="section border-t border-line" aria-labelledby="gallery-heading">
+      <div className="container-x">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="eyebrow">Gallery</div>
+            <h2 id="gallery-heading" className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">
+              Inside the practice.
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted">
+              A look at the office, the team and the work behind every filing — from client
+              consultations to seminars and professional events.
+            </p>
+          </div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
+            {String(gallery.length).padStart(2, "0")} photographs
+          </p>
+        </div>
+
+        <ul className="grid grid-flow-dense grid-cols-2 auto-rows-[150px] gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[210px]">
+          {gallery.map((item, i) => (
+            <li key={item.src} className={SIZE[item.size]}>
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                className="group relative block h-full w-full overflow-hidden rounded-2xl border border-line bg-soft text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                aria-label={`Open photo: ${item.title}`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                />
+
+                {/* Readability gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-90 transition-opacity duration-500 lg:opacity-60 lg:group-hover:opacity-95" />
+
+                {/* Tag */}
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-900 backdrop-blur-sm">
+                  {item.tag}
+                </span>
+
+                {/* Expand icon */}
+                <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-gray-900 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <Maximize2 size={14} />
+                </span>
+
+                {/* Caption */}
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white transition-transform duration-500 lg:translate-y-2 lg:group-hover:translate-y-0">
+                  <h3
+                    className={`font-display font-bold leading-snug ${
+                      item.size === "hero" ? "text-lg sm:text-2xl" : "text-sm sm:text-base"
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                  {item.size === "hero" && (
+                    <p className="mt-1 hidden text-sm text-white/80 sm:block">
+                      Nehru Road, Ward 8, Khalpara, Siliguri
+                    </p>
+                  )}
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* ── Lightbox ─────────────────────────────────────────── */}
+      {current && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.title}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+          onClick={close}
+        >
+          <button
+            type="button"
+            onClick={close}
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+            aria-label="Close"
+          >
+            <X size={20} />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
+            className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:left-6"
+            aria-label="Previous photo"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          <figure className="flex max-h-full max-w-5xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={current.src}
+              alt={current.title}
+              className="max-h-[78vh] w-auto rounded-xl object-contain shadow-2xl"
+            />
+            <figcaption className="mt-4 flex items-center gap-3 text-white">
+              <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]">
+                {current.tag}
+              </span>
+              <span className="font-display font-bold">{current.title}</span>
+              <span className="text-sm text-white/60">
+                {active + 1} / {gallery.length}
+              </span>
+            </figcaption>
+          </figure>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
+            className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-6"
+            aria-label="Next photo"
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export default function About({ site }) {
   const s = site.settings;
@@ -236,6 +475,9 @@ export default function About({ site }) {
             </div>
           </div>
         </section>
+
+        {/* ── Gallery ────────────────────────────────────────────── */}
+        <GallerySection />
 
         {/* ── What clients can expect ────────────────────────────── */}
         <section className="section border-t border-line bg-surface/60">
