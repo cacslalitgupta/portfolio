@@ -100,7 +100,7 @@ const gallery = [
     size: "base",
   },
   {
-    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1796973800/lg-22_xlj5sv.webp",
+    src: "https://res.cloudinary.com/dys8on0yh/image/upload/v1797247457/Thoughtful_Executive_Office_Portrait_lfghnl.png",
     title: "CA Lalit Gupta",
     tag: "Event",
     size: "tall",
